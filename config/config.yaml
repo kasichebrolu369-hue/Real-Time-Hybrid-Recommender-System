@@ -1,0 +1,48 @@
+# Configuration for Hybrid Recommender System
+
+data:
+  num_users: 10000
+  num_products: 2000
+  num_interactions: 100000
+  embedding_dim: 256
+  seed: 42
+
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  results_dir: "results"
+  users_file: "data/users.csv"
+  products_file: "data/products.csv"
+  interactions_file: "data/interactions.csv"
+
+model:
+  # Collaborative Filtering
+  cf:
+    factors: 50
+    regularization: 0.01
+    iterations: 15
+    alpha: 40
+    
+  # Content-Based
+  cb:
+    top_k_candidates: 200
+    similarity_threshold: 0.1
+    
+  # Deep Learning Ranking
+  ranking:
+    batch_size: 256
+    epochs: 10
+    learning_rate: 0.001
+    embedding_dim: 64
+    hidden_layers: [128, 64, 32]
+    dropout: 0.2
+    
+  # Re-ranking
+  reranking:
+    lambda_diversity: 0.3
+    top_k_final: 10
+
+evaluation:
+  k_values: [5, 10, 20]
+  test_size: 0.2
+  min_interactions: 5

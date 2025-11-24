@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# lib/  # COMMENTED OUT - was blocking src/ folder
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+reco/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Data files (large) - Keep sample data for demo
+data/*.csv
+data/*.npy
+!data/.gitkeep
+
+# Model files (large) - Exclude trained models
+models/*.pkl
+models/*.h5
+models/*.json
+models/**/*
+!models/.gitkeep
+
+# Results - KEEP IMAGES for README, exclude JSON
+results/*.json
+# results/*.png  # COMMENTED OUT - need images for README
+!results/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# TensorFlow
+*.ckpt
+checkpoint

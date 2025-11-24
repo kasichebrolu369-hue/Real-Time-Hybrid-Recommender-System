@@ -1,0 +1,24 @@
+# Core Libraries - Using latest versions with pre-built wheels
+numpy
+pandas
+scikit-learn
+
+# Note: scipy may require compilation on Python 3.13
+# If it fails, install from conda or use Python 3.11/3.12
+scipy; python_version < '3.13'
+
+# Recommendation Framework
+implicit
+
+# Visualization
+matplotlib
+seaborn
+
+# Utilities
+tqdm
+joblib
+pyyaml
+
+# Deep Learning (Optional - Large download, install separately if needed)
+# tensorflow
+# Run: pip install tensorflow

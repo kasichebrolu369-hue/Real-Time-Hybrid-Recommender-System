@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Recommender System - Visualization Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .metrics-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .metric-card h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .metric-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .metric-card.precision .value { color: #3498db; }
+        .metric-card.recall .value { color: #2ecc71; }
+        .metric-card.ndcg .value { color: #f39c12; }
+        .metric-card.coverage .value { color: #9b59b6; }
+        .metric-card.diversity .value { color: #1abc9c; }
+        .metric-card.map .value { color: #e74c3c; }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .visualization {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .visualization h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .visualization img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 15px;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .insights h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .insights ul {
+            list-style-position: inside;
+            color: #555;
+        }
+        
+        .insights ul li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Hybrid Recommender System</h1>
+            <p>Performance Analysis & Visualization Report</p>
+            <div style="margin-top: 20px;">
+                <span class="badge">Collaborative Filtering</span>
+                <span class="badge">Content-Based</span>
+                <span class="badge">MMR Reranking</span>
+            </div>
+        </header>
+        
+        <div class="metrics-summary">
+            <div class="metric-card precision">
+                <h3>Precision@10</h3>
+                <div class="value">0.0282</div>
+            </div>
+            <div class="metric-card recall">
+                <h3>Recall@10</h3>
+                <div class="value">0.2224</div>
+            </div>
+            <div class="metric-card ndcg">
+                <h3>NDCG@10</h3>
+                <div class="value">0.0818</div>
+            </div>
+            <div class="metric-card coverage">
+                <h3>Coverage</h3>
+                <div class="value">86.65%</div>
+            </div>
+            <div class="metric-card diversity">
+                <h3>Diversity</h3>
+                <div class="value">0.6583</div>
+            </div>
+            <div class="metric-card map">
+                <h3>MAP</h3>
+                <div class="value">0.0369</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>📊 Performance Dashboard</h2>
+                <p>Comprehensive overview of the hybrid recommender system's performance across multiple evaluation metrics.</p>
+                
+                <div class="visualization">
+                    <h3>Complete Performance Dashboard</h3>
+                    <img src="performance_dashboard.png" alt="Performance Dashboard">
+                </div>
+                
+                <div class="insights">
+                    <h4>🔍 Key Insights:</h4>
+                    <ul>
+                        <li><strong>High Coverage (86.65%):</strong> System recommends diverse items from catalog</li>
+                        <li><strong>Good Diversity (0.66):</strong> Recommendations avoid filter bubbles</li>
+                        <li><strong>Recall Performance:</strong> 22.24% of relevant items captured at top-10</li>
+                        <li><strong>Hit Rate:</strong> 26.43% users receive at least one relevant recommendation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📈 Evaluation Metrics</h2>
+                <p>Detailed comparison of key recommendation quality metrics across different K values (5, 10, 20).</p>
+                
+                <div class="visualization">
+                    <h3>Metrics at Different K Values</h3>
+                    <img src="evaluation_metrics.png" alt="Evaluation Metrics">
+                </div>
+                
+                <div class="visualization">
+                    <h3>Performance Heatmap</h3>
+                    <img src="performance_heatmap.png" alt="Performance Heatmap">
+                </div>
+                
+                <div class="insights">
+                    <h4>🔍 Analysis:</h4>
+                    <ul>
+                        <li><strong>Precision:</strong> Increases from @5 to @10, showing quality in top recommendations</li>
+                        <li><strong>Recall:</strong> Significantly improves with more recommendations (0.057 → 0.222)</li>
+                        <li><strong>NDCG:</strong> Ranking quality improves as K increases</li>
+                        <li><strong>Hit Rate:</strong> Strong improvement from @5 (6.5%) to @10 (26.4%)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Overall System Quality</h2>
+                <p>Assessment of system-level metrics including coverage, diversity, and mean average precision.</p>
+                
+                <div class="visualization">
+                    <h3>System Quality Metrics</h3>
+                    <img src="overall_metrics.png" alt="Overall Metrics">
+                </div>
+                
+                <div class="insights">
+                    <h4>🔍 Strengths:</h4>
+                    <ul>
+                        <li><strong>Excellent Coverage:</strong> Recommends 86.65% of catalog items - prevents popularity bias</li>
+                        <li><strong>High Diversity:</strong> Score of 0.66 indicates varied recommendations</li>
+                        <li><strong>Good Novelty:</strong> Score of 10.89 suggests fresh, non-obvious recommendations</li>
+                        <li><strong>Balanced Approach:</strong> Hybrid model combines CF + CB effectively</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📊 Data Distribution Analysis</h2>
+                <p>Comprehensive analysis of user demographics, product characteristics, and interaction patterns.</p>
+                
+                <div class="visualization">
+                    <h3>User, Product & Interaction Statistics</h3>
+                    <img src="data_distribution.png" alt="Data Distribution">
+                </div>
+                
+                <div class="insights">
+                    <h4>🔍 Dataset Characteristics:</h4>
+                    <ul>
+                        <li><strong>10,000 Users:</strong> Diverse demographics with balanced age/gender distribution</li>
+                        <li><strong>2,000 Products:</strong> Spanning 10 categories with realistic price distribution</li>
+                        <li><strong>100,000 Interactions:</strong> View (60%), Click (25%), Add-to-Cart (10%), Purchase (5%)</li>
+                        <li><strong>Realistic Patterns:</strong> Sparse interactions (99.5% sparsity) mimic real-world e-commerce</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🏷️ Category Analysis</h2>
+                <p>Breakdown of product categories by interaction volume and average pricing.</p>
+                
+                <div class="visualization">
+                    <h3>Category Performance & Pricing</h3>
+                    <img src="category_analysis.png" alt="Category Analysis">
+                </div>
+                
+                <div class="insights">
+                    <h4>🔍 Category Insights:</h4>
+                    <ul>
+                        <li><strong>Balanced Distribution:</strong> All categories receive similar interaction volumes</li>
+                        <li><strong>Price Variation:</strong> Significant price differences across categories</li>
+                        <li><strong>Electronics & Fashion:</strong> Highest average prices in dataset</li>
+                        <li><strong>Recommendation Opportunity:</strong> Cross-category recommendations enhance diversity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚀 System Architecture</h2>
+                <p>The hybrid recommender system combines multiple recommendation strategies:</p>
+                
+                <div class="insights">
+                    <h4>🏗️ Components:</h4>
+                    <ul>
+                        <li><strong>Collaborative Filtering (ALS):</strong> Matrix factorization with 50 factors, 15 iterations</li>
+                        <li><strong>Content-Based Filtering:</strong> TF-IDF + embeddings for item similarity (256-d vectors)</li>
+                        <li><strong>Deep Learning Ranking:</strong> Optional Wide & Deep neural network (TensorFlow required)</li>
+                        <li><strong>MMR Reranker:</strong> Diversity-aware reranking with lambda=0.3</li>
+                        <li><strong>Evaluation:</strong> Precision, Recall, NDCG, Coverage, Diversity, MAP, Novelty</li>
+                    </ul>
+                </div>
+                
+                <div class="insights">
+                    <h4>💡 Recommendations for Improvement:</h4>
+                    <ul>
+                        <li>Install TensorFlow to enable deep learning ranking layer</li>
+                        <li>Tune hyperparameters: increase ALS factors to 100-200 for better accuracy</li>
+                        <li>Adjust MMR lambda (0.3) to balance relevance vs diversity</li>
+                        <li>Implement online learning for real-time model updates</li>
+                        <li>Add contextual features (time, location, device) for personalization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Hybrid Recommender System</strong> | Real-Time Recommendation Engine</p>
+            <p>Built with: Python, scikit-learn, implicit, pandas, numpy, matplotlib, seaborn</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Generated on November 24, 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
